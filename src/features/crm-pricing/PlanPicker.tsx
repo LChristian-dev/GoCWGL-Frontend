@@ -4,7 +4,7 @@ import { useState } from "react";
 import { planTotalCents, usd, type PaymentPlan, type PaymentPlanKey } from "./data";
 import styles from "./CrmPricing.module.scss";
 
-/** A package's price, and the ways to pay it: once, or a set monthly payment. */
+/** A package's price, and the ways to pay it: once, or a down payment then a set monthly payment. */
 export function PlanPicker({ plans, name }: { plans: PaymentPlan[]; name: string }) {
   const [key, setKey] = useState<PaymentPlanKey>("one_time");
   const plan = plans.find((p) => p.key === key) ?? plans[0];
@@ -13,7 +13,7 @@ export function PlanPicker({ plans, name }: { plans: PaymentPlan[]; name: string
   return (
     <div className={styles.picker}>
       <div aria-live="polite" aria-atomic="true">
-        <p className={styles.priceLabel}>{monthly ? "Custom package option" : "One-time payment"}</p>
+        <p className={styles.priceLabel}>{monthly ? `${usd(plan.downCents)} down payment, then` : "Full payment"}</p>
         <p className={styles.price}>
           {usd(plan.paymentCents)}
           {monthly && <small>/month</small>}
@@ -40,7 +40,7 @@ export function PlanPicker({ plans, name }: { plans: PaymentPlan[]; name: string
             <span aria-hidden="true" className={styles.planDot} />
             <span className={styles.planName}>
               {p.label}
-              {p.payments > 1 && <small>{usd(planTotalCents(p))} in total</small>}
+              {p.payments > 1 && <small>{usd(p.downCents)} down payment</small>}
             </span>
             <span className={styles.planAmount}>
               {usd(p.paymentCents)}

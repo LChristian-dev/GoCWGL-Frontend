@@ -81,7 +81,7 @@ export const CRM_ITEMS: FaqItem[] = [
   ],
   [
     "How do I pay?",
-    "You choose your package and how to pay when you request. Growth: one payment of $8,500, or $797 a month for 12 months ($9,564 in total), or $1,527 a month for 6 months ($9,162 in total). Premium: one payment of $15,000, or $1,397 a month for 12 months ($16,764 in total), or $2,697 a month for 6 months ($16,182 in total). Book a call first: nothing is billed until you approve the quote. Then we send your invoice; on a monthly plan you get one invoice per payment.",
+    "You choose your package and how to pay when you request. Growth: one payment of $8,500, or a $3,400 down payment then $850 a month for 6 months or $425 a month for 12 months. Premium: one payment of $15,000, or a $6,000 down payment then $1,500 a month for 6 months or $750 a month for 12 months. The plans cost the same in total as paying in full. Book a call first: nothing is billed until you approve the quote. Then we send your invoice; on a monthly plan you get one invoice for the down payment, then one per monthly payment.",
   ],
 ];
 

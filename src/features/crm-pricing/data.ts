@@ -11,19 +11,24 @@ import type { IconName } from "@/features/pricing-ui/Icon";
 export const APP_URL = "https://app.gocwgl.com";
 
 export type PaymentPlanKey = "one_time" | "12_months" | "6_months";
-export type PaymentPlan = { key: PaymentPlanKey; label: string; payments: number; paymentCents: number };
+/** A plan's monthly payments come after its down payment (0 for a one-time payment). */
+export type PaymentPlan = { key: PaymentPlanKey; label: string; downCents: number; payments: number; paymentCents: number };
 
 /** Cents as whole dollars, e.g. 139700 → "$1,397". */
 export const usd = (cents: number) => `$${(cents / 100).toLocaleString("en-US")}`;
-export const planTotalCents = (p: { payments: number; paymentCents: number }) => p.payments * p.paymentCents;
+export const planTotalCents = (p: { downCents: number; payments: number; paymentCents: number }) =>
+  p.downCents + p.payments * p.paymentCents;
 
 const buildCents = (key: CrmPackageKey) => PACKAGE_BUILDS.find((p) => p.key === key)?.buildCents ?? 0;
 
-/** How a client pays for a package: once, or a set monthly payment. Same as the portal's CRM_PAYMENT_PLANS. */
-const plans = (key: CrmPackageKey, twelveCents: number, sixCents: number): PaymentPlan[] => [
-  { key: "one_time", label: "One-time payment", payments: 1, paymentCents: buildCents(key) },
-  { key: "12_months", label: "12-month plan", payments: 12, paymentCents: twelveCents },
-  { key: "6_months", label: "6-month plan", payments: 6, paymentCents: sixCents },
+/**
+ * How a client pays for a package: once, or a down payment then a set monthly payment. Same as the portal's
+ * CRM_PAYMENT_PLANS.
+ */
+const plans = (key: CrmPackageKey, downCents: number, twelveCents: number, sixCents: number): PaymentPlan[] => [
+  { key: "one_time", label: "Full payment", downCents: 0, payments: 1, paymentCents: buildCents(key) },
+  { key: "6_months", label: "6-month plan", downCents, payments: 6, paymentCents: sixCents },
+  { key: "12_months", label: "12-month plan", downCents, payments: 12, paymentCents: twelveCents },
 ];
 
 export type CrmPackage = {
@@ -47,7 +52,7 @@ export const PACKAGES: CrmPackage[] = [
     subtitle: "Business Growth CRM",
     bestFor:
       "Independent business, executive and online coaches, business consultants, and small coaching or consulting firms. A complete, polished CRM for your leads, clients, sales, sessions and daily work.",
-    plans: plans("growth", 79_700, 152_700),
+    plans: plans("growth", 340_000, 42_500, 85_000),
     groups: [
       {
         icon: "pipeline",
@@ -113,7 +118,7 @@ export const PACKAGES: CrmPackage[] = [
     bestFor:
       "Established coaching companies, growing consulting firms, multi-coach organizations and businesses with several teams, and coaches or consultants selling online courses or memberships.",
     featured: true,
-    plans: plans("premium", 139_700, 269_700),
+    plans: plans("premium", 600_000, 75_000, 150_000),
     groups: [
       {
         icon: "pipeline",

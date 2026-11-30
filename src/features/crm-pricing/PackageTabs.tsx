@@ -13,9 +13,9 @@ const amberVars = {
   "--btn-hover-lift": "translateY(-2px)",
 } as CSSProperties;
 
-/** The lowest monthly payment a package can be paid in. */
-const fromMonthlyCents = (pkg: (typeof PACKAGES)[number]) =>
-  Math.min(...pkg.plans.filter((p) => p.payments > 1).map((p) => p.paymentCents));
+/** The monthly plan with the lowest monthly payment. */
+const lowestMonthly = (pkg: (typeof PACKAGES)[number]) =>
+  pkg.plans.filter((p) => p.payments > 1).reduce((a, b) => (b.paymentCents < a.paymentCents ? b : a));
 
 /**
  * The two packages as a pricing switch, like the client portal's "Get a CRM" page: each tab shows the package's name
@@ -67,7 +67,9 @@ export function PackageTabs() {
               </span>
               <span className={s.tierPrice}>
                 {usd(p.plans[0].paymentCents)}
-                <small>or from {usd(fromMonthlyCents(p))}/mo</small>
+                <small>
+                  or {usd(lowestMonthly(p).downCents)} down + from {usd(lowestMonthly(p).paymentCents)}/mo
+                </small>
               </span>
               {p.featured && <span className={s.tierTag}>Most advanced</span>}
             </button>
