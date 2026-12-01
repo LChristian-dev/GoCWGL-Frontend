@@ -29,15 +29,10 @@ const NAV_LINKS: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/#how", label: "How it works" },
   { href: "/#included", label: "What you get" },
-  {
-    href: "/pricing/crm",
-    label: "Pricing",
-    // CRM first: it's the lead offer.
-    children: [
-      { href: "/pricing/crm", label: "CRM pricing" },
-      { href: "/pricing/va", label: "Virtual Assistant" },
-    ],
-  },
+  // The Virtual Assistant pricing link (/pricing/va) is hidden from the menu
+  // for now, so Pricing is a plain link. To bring it back, restore the
+  // dropdown: children: [{ "/pricing/crm", "CRM pricing" }, { "/pricing/va", "Virtual Assistant" }].
+  { href: "/pricing/crm", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
 ];
 
