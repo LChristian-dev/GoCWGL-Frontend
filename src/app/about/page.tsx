@@ -9,7 +9,7 @@ import styles from "./page.module.scss";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Christian and Wendy have been virtual assistants since 2015. GoCWGL is the connected system they built after watching businesses drown in disconnected tools and assistants.",
+    "Christian and Wendy have worked behind the scenes in small businesses since 2015. GoCWGL is the connected system they built after watching businesses drown in disconnected tools and assistants.",
 };
 
 export default function AboutPage() {
@@ -35,7 +35,8 @@ export default function AboutPage() {
         >
           <div className={styles.story}>
             <p className={styles.lead}>
-              Christian and Wendy have been virtual assistants since 2015. Over the years, we
+              Christian and Wendy have worked behind the scenes in small businesses since 2015. Over
+              the years, we
               watched the same story play out with almost every small business and startup we
               worked with: they&apos;d hire one assistant to handle emails, then another for their
               funnel, then a freelancer for automation, then someone else for reporting. And

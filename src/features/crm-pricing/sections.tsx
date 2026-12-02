@@ -1,5 +1,5 @@
 import { Icon } from "@/features/pricing-ui/Icon";
-import { Ctas, PricingSwitch } from "@/features/pricing-ui/Ctas";
+import { Ctas } from "@/features/pricing-ui/Ctas";
 import {
   CARE_PLAN,
   CARE_PRICE,
@@ -29,8 +29,6 @@ export function CrmHero() {
 
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
-          <PricingSwitch current="crm" />
-
           <p className={styles.pill}>
             <Icon name="sparkle" size={14} /> Custom CRM, built for you and owned by you
           </p>

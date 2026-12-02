@@ -2,9 +2,9 @@ import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import styles from "./Packages.module.scss";
 
-// The landing page's pitch for the two offers, CRM first. Prices live on
-// their own pages (/pricing/crm, /pricing/va); this section's job is to
-// hook the visitor and send them to the right one.
+// The landing page's pitch for the CRM. Prices live on /pricing/crm; this
+// section's job is to hook the visitor and send them there. (The Virtual
+// Assistant card is hidden for now; /pricing/va still exists.)
 
 const CRM_POINTS = [
   "Two packages: Growth and Premium",
@@ -13,13 +13,6 @@ const CRM_POINTS = [
   "On your own domain, with your branding",
   "Live in about 12–15 weeks, with 90 days of priority support",
   "The code and the data are yours",
-];
-
-const VA_POINTS = [
-  "10, 20 or 40 hours a week, or a one-off project",
-  "Become a client and request a VA from your portal",
-  "You pay your VA directly for their hours",
-  "Tasks, SOPs, attendance and logins in your client portal",
 ];
 
 const ctaVars = {
@@ -36,13 +29,13 @@ export function Packages() {
 
       <div className={styles.container}>
         <div className={styles.intro} data-reveal="" style={{ animationName: "rise" }}>
-          <p className={styles.eyebrow}>Two ways to start</p>
+          <p className={styles.eyebrow}>Pricing</p>
           <h2 className={styles.heading}>
-            Own your CRM. <span className={styles.headingSoft}>Add a virtual assistant.</span>
+            Own your CRM. <span className={styles.headingSoft}>Pay once, keep it for good.</span>
           </h2>
           <p className={styles.lead}>
-            A CRM you pay for once, and trained VAs to help run it. Start where your business is
-            today, and add the other whenever you&apos;re ready.
+            A CRM built around how your business works, on your own domain and with your branding.
+            No monthly bill for software you&apos;ll never own.
           </p>
         </div>
 
@@ -89,37 +82,10 @@ export function Packages() {
             </div>
           </article>
 
-          <article className={styles.cardVa} data-reveal="" style={{ animationName: "riseIn" }}>
-            <div className={styles.cardTop}>
-              <span className={styles.tagVa}>Virtual Assistant</span>
-            </div>
-            <h3 className={styles.cardTitle}>A trained VA for your business</h3>
-            <p className={styles.cardHookVa}>
-              We match you with a virtual assistant and keep them trained and supported. You pay
-              your VA directly for their hours.
-            </p>
-
-            <ul className={styles.points}>
-              {VA_POINTS.map((point) => (
-                <li key={point} className={styles.pointVa}>
-                  <span aria-hidden="true" className={styles.checkVa}>
-                    ✓
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
-
-            <div className={styles.actions}>
-              <Button href="/pricing/va" variant="outlineLight" className={styles.ctaVa}>
-                Hire a VA →
-              </Button>
-            </div>
-          </article>
         </div>
 
         <p className={styles.unsure} data-reveal="" style={{ animationName: "rise" }}>
-          Not sure which one you need?{" "}
+          Not sure it&apos;s the right fit?{" "}
           <a href="/book" className={styles.unsureLink}>
             Book a free discovery call
           </a>{" "}

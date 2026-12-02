@@ -49,14 +49,7 @@ export function Hero() {
               </Button>
             </div>
 
-            <p className={styles.trust}>Virtual assistants since 2015 · No long-term lock-in</p>
-
-            <p className={styles.vaNote}>
-              Need a virtual assistant?{" "}
-              <a href="/pricing/va" className={styles.vaNoteLink}>
-                See the VA plans →
-              </a>
-            </p>
+            <p className={styles.trust}>Helping businesses since 2015 · No long-term lock-in</p>
           </div>
 
           <div className={styles.reportColumn}>

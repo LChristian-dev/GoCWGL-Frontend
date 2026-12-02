@@ -9,7 +9,7 @@ const KEYWORDS = [
   "Email automations",
   "Client portal",
   "Daily reporting",
-  "VAs since 2015",
+  "Helping businesses since 2015",
 ];
 
 function KeywordGroup() {

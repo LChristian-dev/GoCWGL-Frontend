@@ -70,15 +70,15 @@
 }
 
 // CRM gets the wider, featured column; both stack on narrow screens.
+// One card for now (the Virtual Assistant card is hidden). To show two
+// again: grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr), single
+// column below $bp-md, and drop the max-width.
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+  margin-inline: auto;
   gap: 22px;
-
-  @media (max-width: v.$bp-md) {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 %card {

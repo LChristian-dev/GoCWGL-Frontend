@@ -8,7 +8,7 @@ export function Story() {
           Why we built this
         </p>
         <p className={styles.quote} data-reveal="" style={{ animationName: "rise" }}>
-          My business partner and I have been virtual assistants since 2015. We kept watching the
+          My business partner and I have worked behind the scenes in other people&apos;s businesses since 2015. We kept watching the
           same thing happen: leads came in, then fell through the cracks, because nothing was
           capturing them, organizing them, or reporting on what actually worked.
         </p>

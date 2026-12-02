@@ -24,10 +24,10 @@ export default function Home() {
         <Story />
         <HowItWorks />
         <Benefits />
-        {/* Full price lists live on /pricing/crm and /pricing/va. */}
+        {/* Full price list lives on /pricing/crm. */}
         <Packages />
         <Timeline />
-        <Faq />
+        <Faq only="crm" />
         <CtaBlock />
       </main>
       <Footer />
